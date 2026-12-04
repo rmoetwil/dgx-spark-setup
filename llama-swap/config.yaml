@@ -36,3 +36,30 @@ models:
     cmdStop: docker stop llama-swap-nemotron-nano
     useModelName: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4
     checkEndpoint: /health
+
+  qwen3-coder-next:
+    name: Qwen3-Coder-Next (FP8, vLLM)
+    cmd: |
+      python3 ${recipes} qwen3-coder-next-fp8 --solo
+      --name llama-swap-qwen3-coder-next --port ${PORT}
+    cmdStop: docker stop llama-swap-qwen3-coder-next
+    useModelName: Qwen/Qwen3-Coder-Next-FP8
+    checkEndpoint: /health
+
+  gpt-oss-120b:
+    name: gpt-oss-120b (MXFP4, vLLM)
+    cmd: |
+      python3 ${recipes} openai-gpt-oss-120b --solo
+      --name llama-swap-gpt-oss-120b --port ${PORT}
+    cmdStop: docker stop llama-swap-gpt-oss-120b
+    useModelName: openai/gpt-oss-120b
+    checkEndpoint: /health
+
+  nemotron-super:
+    name: Nemotron 3 Super 120B A12B (NVFP4, vLLM)
+    cmd: |
+      python3 ${recipes} nemotron-3-super-nvfp4 --solo
+      --name llama-swap-nemotron-super --port ${PORT}
+    cmdStop: docker stop llama-swap-nemotron-super
+    useModelName: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
+    checkEndpoint: /health
