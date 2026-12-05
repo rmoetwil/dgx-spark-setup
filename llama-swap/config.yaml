@@ -63,3 +63,12 @@ models:
     cmdStop: docker stop llama-swap-nemotron-super
     useModelName: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
     checkEndpoint: /health
+
+  qwen4-35b:
+    name: Qwen4 35B A3B (NVFP4, vLLM)
+    cmd: |
+      python3 ${recipes} qwen4-35b-nvfp4 --solo
+      --name llama-swap-qwen4-35b --port ${PORT}
+    cmdStop: docker stop llama-swap-qwen4-35b
+    useModelName: local-inference-lab/Qwen4-35B-A3B-NVFP4
+    checkEndpoint: /health
